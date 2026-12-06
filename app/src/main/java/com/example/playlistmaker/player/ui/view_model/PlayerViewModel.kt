@@ -73,14 +73,4 @@ class PlayerViewModel(
         super.onCleared()
     }
 
-    companion object {
-        fun getFactory(
-            playerInteractor: PlayerInteractor
-        ): ViewModelProvider.Factory =
-            viewModelFactory {
-                initializer {
-                    PlayerViewModel(playerInteractor)
-                }
-            }
-    }
 }

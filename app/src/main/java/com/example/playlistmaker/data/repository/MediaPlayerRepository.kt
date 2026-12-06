@@ -4,8 +4,10 @@ import android.media.MediaPlayer
 import com.example.playlistmaker.domain.repository.PlayerRepository
 import com.example.playlistmaker.domain.model.PlayerState
 
-class MediaPlayerRepository : PlayerRepository {
-    private val mediaPlayer = MediaPlayer()
+class MediaPlayerRepository(
+    private val mediaPlayer: MediaPlayer
+) : PlayerRepository {
+
     private var playerState = PlayerState.DEFAULT
 
     override fun prepare(

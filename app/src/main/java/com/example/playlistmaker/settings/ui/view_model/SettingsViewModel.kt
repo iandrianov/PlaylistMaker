@@ -29,13 +29,4 @@ class SettingsViewModel(
         darkThemeEnabled.value = enabled
     }
 
-    companion object {
-        fun getFactory(
-            settingsInteractor: SettingsInteractor
-        ): ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                SettingsViewModel(settingsInteractor)
-            }
-        }
-    }
 }

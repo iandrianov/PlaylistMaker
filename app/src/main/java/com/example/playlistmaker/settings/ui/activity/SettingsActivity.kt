@@ -12,22 +12,13 @@ import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.playlistmaker.R
-import com.example.playlistmaker.creator.Creator
 import com.example.playlistmaker.settings.ui.view_model.SettingsViewModel
 import com.example.playlistmaker.utils.PLAYLIST_MAKER_PREFERENCES
 import com.google.android.material.switchmaterial.SwitchMaterial
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class SettingsActivity : AppCompatActivity() {
-    private val viewModel: SettingsViewModel by viewModels {
-        SettingsViewModel.Companion.getFactory(
-            Creator.provideSettingsInteractor(
-                getSharedPreferences(
-                    PLAYLIST_MAKER_PREFERENCES,
-                    MODE_PRIVATE
-                )
-            )
-        )
-    }
+    private val viewModel: SettingsViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

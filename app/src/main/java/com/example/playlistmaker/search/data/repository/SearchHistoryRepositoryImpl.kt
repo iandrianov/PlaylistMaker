@@ -11,13 +11,14 @@ private const val SEARCH_HISTORY_KEY = "search_history"
 private const val MAX_HISTORY_SIZE = 10
 
 class SearchHistoryRepositoryImpl(
-    private val sharedPreferences: SharedPreferences
+    private val sharedPreferences: SharedPreferences,
+    private val gson: Gson
 ) : SearchHistoryRepository {
-    private val gson = Gson()
 
     override fun getTracks(): List<Track> {
         val json = sharedPreferences.getString(SEARCH_HISTORY_KEY, null)
-        return Gson().fromJson(json, Array<Track>::class.java)?.toList()?: emptyList()
+        return gson.fromJson(json, Array<Track>::class.java)
+            ?.toList() ?: emptyList()
     }
 
     override fun clearHistory() {

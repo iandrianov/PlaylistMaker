@@ -93,17 +93,5 @@ class SearchViewModel(
         )
     }
 
-    companion object {
-        fun getFactory(
-            tracksInteractor: TracksInteractor,
-            searchHistoryInteractor: SearchHistoryInteractor
-        ): ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                SearchViewModel(
-                    tracksInteractor = tracksInteractor,
-                    searchHistoryInteractor = searchHistoryInteractor
-                )
-            }
-        }
-    }
+
 }
