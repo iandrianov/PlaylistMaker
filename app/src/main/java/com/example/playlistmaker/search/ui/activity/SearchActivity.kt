@@ -25,10 +25,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.playlistmaker.R
 import com.example.playlistmaker.player.ui.activity.PlayerActivity
 import com.example.playlistmaker.adapters.TracksAdapter
-import com.example.playlistmaker.creator.Creator
 import com.example.playlistmaker.search.ui.view_model.SearchResultState
 import com.example.playlistmaker.search.ui.view_model.SearchViewModel
 import com.google.android.material.progressindicator.CircularProgressIndicator
+import org.koin.androidx.viewmodel.ext.android.viewModel
+
 
 class SearchActivity : AppCompatActivity() {
 
@@ -59,14 +60,7 @@ class SearchActivity : AppCompatActivity() {
 
     private val CLICK_DEBOUNCE_DELAY = 1000L
 
-    private val viewModel: SearchViewModel by viewModels {
-        SearchViewModel.Companion.getFactory(
-            Creator.provideTracksInteractor(),
-            Creator.provideSearchHistoryInteractor(
-                getSharedPreferences("search_history", MODE_PRIVATE)
-            )
-        )
-    }
+    private val viewModel: SearchViewModel by viewModel()
 
     private fun observeViewModel() {
         viewModel.screenStateLiveData.observe(this) { state ->

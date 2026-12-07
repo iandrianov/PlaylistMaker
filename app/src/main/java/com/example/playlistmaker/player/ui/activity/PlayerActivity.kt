@@ -18,11 +18,11 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.example.playlistmaker.R
 import com.example.playlistmaker.adapters.dpToPx
-import com.example.playlistmaker.creator.Creator
 import com.example.playlistmaker.domain.model.PlayerState
 import com.example.playlistmaker.domain.model.Track
 import com.example.playlistmaker.player.ui.view_model.PlayerViewModel
 import com.google.android.material.internal.ViewUtils.dpToPx
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.Locale
 
 class PlayerActivity : AppCompatActivity() {
@@ -31,9 +31,7 @@ class PlayerActivity : AppCompatActivity() {
     private lateinit var playButton: ImageButton
     private lateinit var currentTime: TextView
 
-    private val viewModel: PlayerViewModel by viewModels {
-        Creator.providePlayerViewModelFactory()
-    }
+    private val viewModel: PlayerViewModel by viewModel()
 
     private val handler = Handler(Looper.getMainLooper())
 
